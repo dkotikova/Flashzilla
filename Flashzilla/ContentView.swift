@@ -23,7 +23,7 @@ struct ContentView: View {
     
     @Environment(\.scenePhase) var scenePhase
     @State private var isActive = true
-        
+    
     
     var body: some View {
         ZStack {
@@ -45,8 +45,18 @@ struct ContentView: View {
                                 removeCard(at: index)
                             }
                         }
-                            .stacked(at: index, total: cards.count)
+                        .stacked(at: index, total: cards.count)
                     }
+                }
+                .allowsHitTesting(timeRemaining > 0)
+                if cards.isEmpty {
+                    Button("Start Again") {
+                        resetCards()
+                    }
+                    .padding()
+                    .background(.white)
+                    .foregroundStyle(.black)
+                    .clipShape(.capsule)
                 }
             }
             if accessibilityDifferentiateWithoutColor {
@@ -78,7 +88,9 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) {
             if scenePhase == .active {
-                isActive = true
+                if cards.isEmpty == false {
+                    isActive = true
+                }
             } else {
                 isActive = false
             }
@@ -87,6 +99,15 @@ struct ContentView: View {
     
     func removeCard(at index: Int) {
         cards.remove(at: index)
+        
+        if cards.isEmpty {
+            isActive = false
+        }
+    }
+    func resetCards() {
+        cards = Array<Card>(repeating: .example, count: 10)
+        timeRemaining = 100
+        isActive = true
     }
 }
 
