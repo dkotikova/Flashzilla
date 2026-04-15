@@ -27,7 +27,7 @@ struct ContentView: View {
     
     var body: some View {
         ZStack {
-            Image(.background)
+            Image(decorative: "background")
                 .resizable()
                 .ignoresSafeArea()
             VStack {
@@ -47,9 +47,11 @@ struct ContentView: View {
                         }
                         .stacked(at: index, total: cards.count)
                         .allowsHitTesting(index == cards.count - 1)
+                        .accessibilityHidden(index < cards.count - 1)
                     }
                 }
                 .allowsHitTesting(timeRemaining > 0)
+                
                 if cards.isEmpty {
                     Button("Start Again") {
                         resetCards()
