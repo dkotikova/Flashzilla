@@ -46,6 +46,7 @@ struct ContentView: View {
                             }
                         }
                         .stacked(at: index, total: cards.count)
+                        .allowsHitTesting(index == cards.count - 1)
                     }
                 }
                 .allowsHitTesting(timeRemaining > 0)
